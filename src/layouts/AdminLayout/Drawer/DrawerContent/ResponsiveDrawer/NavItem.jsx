@@ -59,7 +59,7 @@ export default function NavItem({ item, level = 0 }) {
           }
         })
       }}
-      style={{ width: '270px' }}
+      style={{ width: '270px', backgroundColor: openItem === item.id ? 'grey' : '' }}
     >
       {level === 0 && (
         <ListItemIcon>

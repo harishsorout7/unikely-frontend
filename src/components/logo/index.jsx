@@ -9,6 +9,7 @@ import LogoIcon from './LogoIcon';
 import { APP_DEFAULT_PATH } from '@/config';
 import RouterLink from '@/components/Link';
 import { generateFocusStyle } from '@/utils/generateFocusStyle';
+import { FaUniregistry } from 'react-icons/fa6';
 
 /***************************  MAIN - LOGO  ***************************/
 
@@ -20,7 +21,10 @@ export default function LogoSection({ isIcon, sx, to }) {
       {/* <ButtonBase disableRipple sx={{ ...sx, '&:focus-visible': generateFocusStyle(theme.palette.primary.main) }} aria-label="logo">
         {isIcon ? <LogoIcon /> : <LogoMain />}logo
       </ButtonBase> */}
-      <h2>Unikely</h2>
+      <div className="d-flex align-items-center">
+        <FaUniregistry />
+        <h3 className="mb-0 ms-3">Unikely</h3>
+      </div>
     </RouterLink>
   );
 }
