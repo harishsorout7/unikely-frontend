@@ -51,7 +51,7 @@ export default function NavItem({ item, level = 0 }) {
         ...(level === 0 && { my: 0.25, '&.Mui-selected.Mui-focusVisible': { bgcolor: 'primary.light' } }),
         ...(level > 0 && {
           '&.Mui-selected': {
-            color: 'primary.main',
+            color: 'light.dark',
             bgcolor: 'transparent',
             '&:hover': { bgcolor: 'action.hover' },
             '&.Mui-focusVisible': { bgcolor: 'action.focus' },
@@ -59,7 +59,7 @@ export default function NavItem({ item, level = 0 }) {
           }
         })
       }}
-      style={{ width: '270px', backgroundColor: openItem === item.id ? 'grey' : '' }}
+      style={{ width: '240px', backgroundColor: openItem === item.id ? 'grey' : '' }}
     >
       {level === 0 && (
         <ListItemIcon>

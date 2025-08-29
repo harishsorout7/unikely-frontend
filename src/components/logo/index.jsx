@@ -17,13 +17,13 @@ export default function LogoSection({ isIcon, sx, to }) {
   const theme = useTheme();
 
   return (
-    <RouterLink to={!to ? APP_DEFAULT_PATH : to}>
+    <RouterLink to={!to ? APP_DEFAULT_PATH : to} style={{ textDecoration: 'none' }}>
       {/* <ButtonBase disableRipple sx={{ ...sx, '&:focus-visible': generateFocusStyle(theme.palette.primary.main) }} aria-label="logo">
         {isIcon ? <LogoIcon /> : <LogoMain />}logo
       </ButtonBase> */}
       <div className="d-flex align-items-center">
         <FaUniregistry />
-        <h3 className="mb-0 ms-3">Unikely</h3>
+        <h4 className="mb-0 ms-3">Unikely</h4>
       </div>
     </RouterLink>
   );

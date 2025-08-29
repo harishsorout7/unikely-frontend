@@ -71,7 +71,7 @@ export default function Tabs(theme) {
                 '& .Mui-focusVisible': {
                   backgroundColor: alpha(theme.palette.grey[500], 0.25),
                   '&.Mui-selected': {
-                    backgroundColor: alpha(theme.palette.secondary.light, 0.5)
+                    backgroundColor: alpha(theme.palette.secondary.light, 0.5),
                   }
                 }
               }

@@ -74,13 +74,17 @@ export default function NavCollapse({ item, level = 0 }) {
     <>
       <ListItemButton
         id={`${item.id}-btn`}
+        style={{ width: '235px' }}
         selected={open || selected === item.id}
         sx={{
           my: 0.25,
           color: 'text.primary',
           '&.Mui-selected': {
             color: 'text.primary',
-            '&.Mui-focusVisible': { bgcolor: 'primary.light' }
+            '&.Mui-focusVisible': { bgcolor: 'primary.light' },
+            '&:hover': {
+              backgroundColor: 'grey' //  hover works here
+            }
           }
         }}
         onClick={handleClick}
