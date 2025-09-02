@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { IconBackspaceFilled, IconPencil, IconEye } from '@tabler/icons-react';
+import { IconBackspaceFilled, IconPencil, IconEye, IconTrash, IconDatabase } from '@tabler/icons-react';
 
 const Datasource = () => {
   const [show, setShow] = useState(false);
@@ -20,9 +20,12 @@ const Datasource = () => {
   return (
     <div className="row">
       <div className="col-md-12 shadow-lg p-4 bg-white rounded">
-        <h4 className="mb-3">New Data Source</h4>
+        <h5 className="fw-bold mb-2">
+          <IconDatabase size={20} className="me-3" style={{ color: '#911fc9' }} />
+          New Data Source
+        </h5>
 
-        <form className="mb-4">
+        <form className="mb-4 mt-4">
           <div className="mb-3">
             <label className="form-label fw-bold">Data Source Name</label>
             <input type="text" className="form-control" />
@@ -32,7 +35,7 @@ const Datasource = () => {
             <input type="text" className="form-control" placeholder="https://www.example.com" />
           </div>
 
-          <button type="button" className="btn btn-primary" onClick={toggleTable} style={{ backgroundColor: '#cc66ff' }}>
+          <button type="button" className="btn text-white rounded-0" onClick={toggleTable} style={{ backgroundColor: '#911fc9' }}>
             Fetch Product Url
           </button>
         </form>
@@ -55,14 +58,22 @@ const Datasource = () => {
                     <th scope="row">{index + 1}</th>
                     <td>{link}</td>
                     <td className="text-center">
-                      <button type="button" className="btn btn-sm btn-outline-warning me-2">
-                        <IconPencil size={18} style={{ color: '#cc66ff' }} />
+                      <button
+                        type="button"
+                        className="btn btn-sm btn btn-outline-light me-2 rounded-0"
+                        style={{ border: '1px solid #911fc9' }}
+                      >
+                        <IconPencil size={18} style={{ color: '#911fc9', borderColor: '#911fc9' }} />
                       </button>
-                      <button type="button" className="btn btn-sm btn-outline-danger me-2">
-                        <IconBackspaceFilled size={18} style={{ color: '#cc66ff' }} />
+                      <button
+                        type="button"
+                        className="btn btn-sm btn btn-outline-light me-2 rounded-0"
+                        style={{ border: '1px solid #911fc9' }}
+                      >
+                        <IconTrash size={18} style={{ color: '#911fc9' }} />
                       </button>
-                      <button type="button" className="btn btn-sm btn-outline-success">
-                        <IconEye size={18} style={{ color: '#cc66ff' }} />
+                      <button type="button" className="btn btn-sm btn btn-outline-light rounded-0" style={{ border: '1px solid #911fc9' }}>
+                        <IconEye size={18} style={{ color: '#911fc9' }} />
                       </button>
                     </td>
                   </tr>

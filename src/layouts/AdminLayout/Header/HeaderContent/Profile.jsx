@@ -29,16 +29,16 @@ import { AvatarSize } from '@/enum';
 import useConfig from '@/hooks/useConfig';
 
 // @assets
-import { IconLogout, IconSettings } from '@tabler/icons-react';
+import { IconLogout, IconSettings, IconUser } from '@tabler/icons-react';
 
-import profile from '@/assets/images/users/avatar-1.png';
+import profile from '@/assets/images/users/userone.png';
 
 /***************************  HEADER - PROFILE DATA  ***************************/
 
 const profileData = {
   avatar: { src: profile, size: AvatarSize.XS },
-  title: 'Erika Collins',
-  caption: 'Super Admin'
+  title: 'Mukul Chauhan',
+  caption: 'Admin'
 };
 
 /***************************  HEADER - PROFILE  ***************************/

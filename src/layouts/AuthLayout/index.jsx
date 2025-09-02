@@ -14,9 +14,10 @@ import GetImagePath from '@/utils/GetImagePath';
 // @assets
 import dashboardLightIcon from '@/assets/images/graphics/hosting/dashboard-light.svg';
 import dashboardDarkIcon from '@/assets/images/graphics/hosting/dashboard-dark.svg';
+import { IconTopologyStarRing2 } from '@tabler/icons-react';
 
 const dashBoardImage = { light: dashboardLightIcon, dark: dashboardDarkIcon };
-
+import newImage from '@/assets/images/newimage/unikely-banner.png';
 /***************************  AUTH LAYOUT  ***************************/
 
 export default function AuthLayout() {
@@ -28,14 +29,20 @@ export default function AuthLayout() {
       <Grid size={{ xs: 12, md: 6, lg: 5 }} sx={{ bgcolor: 'grey.100', pt: 7, display: { xs: 'none', md: 'block' } }}>
         <Stack sx={{ height: 1, justifyContent: 'space-between' }}>
           <Stack sx={{ alignItems: 'center', gap: 2 }}>
-            <LogoMain />
+            {/* <LogoMain /> */}
+            <div className="d-flex align-items-center">
+              <IconTopologyStarRing2 size={28} style={{ color: '#911fc9' }} />
+              <h4 className="mb-0 ms-2" style={{ color: '#911fc9' }}>
+                <b>Unikely</b>
+              </h4>
+            </div>
             <Typography variant="body2" color="grey.700" align="center" sx={{ maxWidth: 400 }}>
               SaaS platform for seamless data management and user insights. Unlock growth with real-time analytics and flexible features.
             </Typography>
           </Stack>
           <Box sx={{ pt: 6, pl: 6, height: 'calc(100% - 114px)' }}>
             <CardMedia
-              image={GetImagePath(dashBoardImage)}
+              image={GetImagePath(newImage)}
               sx={{
                 height: 1,
                 border: '4px solid',

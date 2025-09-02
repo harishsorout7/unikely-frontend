@@ -20,7 +20,7 @@ export default function DrawerContent() {
   const contentHeight = `calc(100vh - ${MINI_DRAWER_WIDTH}px)`;
 
   return (
-    <SimpleBar sx={{ height: contentHeight, bgcolor: '#e0e0e0' }}>
+    <SimpleBar sx={{ height: contentHeight, bgcolor: 'white' }}>
       <Stack sx={{ minHeight: contentHeight, px: !drawerOpen && upMD ? 0 : 2, justifyContent: 'space-between' }}>
         <ResponsiveDrawer />
         <NavCard />

@@ -22,16 +22,6 @@ const authButtons = [
     label: 'Google',
     icon: googleIcon,
     title: 'Sign in with Google'
-  },
-  {
-    label: 'Facebook',
-    icon: facebookIcon,
-    title: 'Sign in with Facebook'
-  },
-  {
-    label: 'Apple',
-    icon: appleLightIcon,
-    title: 'Sign in with Apple'
   }
 ];
 

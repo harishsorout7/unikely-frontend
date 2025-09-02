@@ -1,154 +1,107 @@
+import React, { useState } from 'react';
 import PropTypes from 'prop-types';
-import { useState } from 'react';
-
-// @mui
-import { useTheme } from '@mui/material/styles';
-import Alert from '@mui/material/Alert';
-import Button from '@mui/material/Button';
-import CircularProgress from '@mui/material/CircularProgress';
-import FormHelperText from '@mui/material/FormHelperText';
-import InputAdornment from '@mui/material/InputAdornment';
-import InputLabel from '@mui/material/InputLabel';
-import Link from '@mui/material/Link';
-import OutlinedInput from '@mui/material/OutlinedInput';
-import Stack from '@mui/material/Stack';
-import Box from '@mui/material/Box';
-
-// @third-party
 import { useForm } from 'react-hook-form';
+import { useNavigate } from 'react-router-dom'; // If using react-router
 
-// @project
-import { APP_DEFAULT_PATH } from '@/config';
-import RouterLink from '@/components/Link';
-import { useRouter } from '@/utils/navigation';
-import { emailSchema, passwordSchema } from '@/utils/validation-schema/common';
+// Mock validation (replace with your schema or react-hook-form rules)
+const emailValidation = {
+  required: 'Email is required',
+  pattern: {
+    value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+    message: 'Enter a valid email'
+  }
+};
+const passwordValidation = {
+  required: 'Password is required',
+  minLength: { value: 6, message: 'Password must be at least 6 characters' }
+};
 
-// @icons
-import { IconEye, IconEyeOff } from '@tabler/icons-react';
-
-// Mock user credentials
-const userCredentials = [
-  { title: 'Super Admin', email: 'super_admin@saasable.io', password: 'Super@123' },
-  { title: 'Admin', email: 'admin@saasable.io', password: 'Admin@123' },
-  { title: 'User', email: 'user@saasable.io', password: 'User@123' }
-];
-
-function isChildObjectContained(parent, child) {
-  return Object.entries(child).every(([key, value]) => parent.hasOwnProperty(key) && parent[key] === value);
-}
-
-/***************************  AUTH - LOGIN  ***************************/
-
-export default function AuthLogin({ inputSx }) {
-  const router = useRouter();
-  const theme = useTheme();
-
+export default function AuthLogin({ inputClass }) {
+  const navigate = useNavigate();
   const [isPasswordVisible, setIsPasswordVisible] = useState(false);
   const [isProcessing, setIsProcessing] = useState(false);
   const [loginError, setLoginError] = useState('');
 
-  // Initialize react-hook-form
   const {
     register,
-    watch,
     handleSubmit,
-    reset,
     formState: { errors }
-  } = useForm({ defaultValues: { email: 'super_admin@saasable.io', password: 'Super@123' } });
+  } = useForm({
+    defaultValues: {
+      email: 'super_admin@saasable.io',
+      password: 'Super@123'
+    }
+  });
 
-  const formData = watch();
-
-  // Handle form submission
-  const onSubmit = (formData) => {
+  const onSubmit = (data) => {
     setIsProcessing(true);
     setLoginError('');
 
-    router.push(APP_DEFAULT_PATH);
+    // Simulate login
+    setTimeout(() => {
+      setIsProcessing(false);
+      navigate('/dashboard'); // redirect after success
+    }, 1500);
   };
 
-  const commonIconProps = { size: 16, color: theme.palette.grey[700] };
-
   return (
-    <>
-      <Stack direction="row" sx={{ gap: 1, mb: 2 }}>
-        {userCredentials.map((credential) => (
-          <Button
-            key={credential.title}
-            variant="outlined"
-            color={isChildObjectContained(credential, formData) ? 'primary' : 'secondary'}
-            sx={{ flex: 1 }}
-            onClick={() => {
-              reset({ email: credential.email, password: credential.password });
-            }}
-          >
-            {credential.title}
-          </Button>
-        ))}
-      </Stack>
-      <form onSubmit={handleSubmit(onSubmit)}>
-        <Stack gap={2}>
-          <Box>
-            <InputLabel>Email</InputLabel>
-            <OutlinedInput
-              {...register('email', emailSchema)}
-              placeholder="example@saasable.io"
-              fullWidth
-              error={Boolean(errors.email)}
-              sx={inputSx}
-            />
-            {errors.email?.message && <FormHelperText error>{errors.email.message}</FormHelperText>}
-          </Box>
+    <form onSubmit={handleSubmit(onSubmit)} className="p-3">
+      {/* Email */}
+      <div className="mb-3">
+        <label className="form-label">Email</label>
+        <input
+          type="email"
+          className={`form-control ${errors.email ? 'is-invalid' : ''} ${inputClass}`}
+          placeholder="example@domain.com"
+          {...register('email', emailValidation)}
+        />
+        {errors.email && <div className="invalid-feedback">{errors.email.message}</div>}
+      </div>
 
-          <Box>
-            <InputLabel>Password</InputLabel>
-            <OutlinedInput
-              {...register('password', passwordSchema)}
-              type={isPasswordVisible ? 'text' : 'password'}
-              placeholder="Enter your password"
-              fullWidth
-              error={Boolean(errors.password)}
-              endAdornment={
-                <InputAdornment position="end" sx={{ cursor: 'pointer' }} onClick={() => setIsPasswordVisible(!isPasswordVisible)}>
-                  {isPasswordVisible ? <IconEye {...commonIconProps} /> : <IconEyeOff {...commonIconProps} />}
-                </InputAdornment>
-              }
-              sx={inputSx}
-            />
-            <Stack direction="row" alignItems="center" justifyContent={errors.password ? 'space-between' : 'flex-end'} width={1}>
-              {errors.password?.message && <FormHelperText error>{errors.password.message}</FormHelperText>}
-              <Link
-                component={RouterLink}
-                underline="hover"
-                variant="caption"
-                to="#"
-                textAlign="right"
-                sx={{ '&:hover': { color: 'primary.dark' }, mt: 0.75 }}
-              >
-                Forgot Password?
-              </Link>
-            </Stack>
-          </Box>
-        </Stack>
+      {/* Password */}
+      <div className="mb-3">
+        <label className="form-label">Password</label>
+        <div className="input-group">
+          <input
+            type={isPasswordVisible ? 'text' : 'password'}
+            className={`form-control ${errors.password ? 'is-invalid' : ''} ${inputClass}`}
+            placeholder="Enter your password"
+            {...register('password', passwordValidation)}
+          />
+          <button type="button" className="btn btn-outline-secondary" onClick={() => setIsPasswordVisible(!isPasswordVisible)}>
+            {isPasswordVisible ? 'Hide' : 'Show'}
+          </button>
+        </div>
+        {errors.password && <div className="invalid-feedback d-block">{errors.password.message}</div>}
+        <div className="text-end mt-1">
+          <a href="#" className="small text-decoration-none">
+            Forgot Password?
+          </a>
+        </div>
+      </div>
 
-        <Button
-          type="submit"
-          color="primary"
-          variant="contained"
-          disabled={isProcessing}
-          endIcon={isProcessing && <CircularProgress color="secondary" size={16} />}
-          sx={{ minWidth: 120, mt: { xs: 1, sm: 4 }, '& .MuiButton-endIcon': { ml: 1 } }}
-        >
-          Sign In
-        </Button>
-
-        {loginError && (
-          <Alert sx={{ mt: 2 }} severity="error" variant="filled" icon={false}>
-            {loginError}
-          </Alert>
+      {/* Submit */}
+      <button type="submit" style={{ backgroundColor: '#911fc9' }} className="btn btn-primary w-100 rounded-0" disabled={isProcessing}>
+        {isProcessing ? (
+          <>
+            <span className="spinner-border spinner-border-sm me-2"></span>
+            Signing In...
+          </>
+        ) : (
+          'Sign In'
         )}
-      </form>
-    </>
+      </button>
+
+      {/* Error Alert */}
+      {loginError && (
+        <div className="alert alert-danger mt-3" role="alert">
+          {loginError}
+        </div>
+      )}
+    </form>
   );
 }
 
-AuthLogin.propTypes = { inputSx: PropTypes.any };
+AuthLogin.propTypes = {
+  inputClass: PropTypes.string
+};

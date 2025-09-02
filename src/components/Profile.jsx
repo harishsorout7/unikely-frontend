@@ -7,7 +7,7 @@ import Typography from '@mui/material/Typography';
 // @types
 
 // @icons
-import { IconPhoto } from '@tabler/icons-react';
+import { IconPhoto, IconUser } from '@tabler/icons-react';
 
 /***************************  PROFILE  ***************************/
 
@@ -15,12 +15,15 @@ export default function Profile({ avatar, title, caption, label, sx, titleProps,
   return (
     <Stack direction="row" sx={{ alignItems: 'center', justifyContent: 'space-between', gap: 0.75, width: 'fit-content', ...sx }}>
       {(avatar?.src || placeholderIfEmpty) && (
-        <Avatar
-          {...avatar}
-          alt="profile"
-          sx={{ ...avatar?.sx, ...(placeholderIfEmpty && { fontSize: 20, '& svg': { width: 26, height: 26 } }) }}
-        >
-          {!avatar?.src && placeholderIfEmpty && <IconPhoto stroke={1} />}
+        // <Avatar
+        //   {...avatar}
+        //   alt="profile"
+        //   sx={{ ...avatar?.sx, ...(placeholderIfEmpty && { fontSize: 18, '& svg': { width: 23, height: 23 } }) }}
+        // >
+        //   {!avatar?.src && placeholderIfEmpty && <IconPhoto stroke={1} />}
+        // </Avatar>
+        <Avatar style={{ backgroundColor: '#911fc9' }}>
+          <IconUser style={{ color: 'white' }} />
         </Avatar>
       )}
       <Stack sx={{ gap: 0.25 }}>

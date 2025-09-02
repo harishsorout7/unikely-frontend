@@ -2,7 +2,7 @@
 
 const manage = {
   id: 'group-manage',
-  title: 'Manage',
+  title: 'Analytics',
   icon: 'IconBrandAsana',
   type: 'group',
   children: [

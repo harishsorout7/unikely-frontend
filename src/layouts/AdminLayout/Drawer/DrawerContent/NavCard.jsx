@@ -61,7 +61,7 @@ export default function NavCard() {
     // <MainCard sx={{ p: 1.5, bgcolor: 'grey.50', boxShadow: 'none', mb: 3 }}>
     //   <CardContent title={data.title} description={data.description} icon={data.icon} />
     // </MainCard>
-    <h4 className="text-center mb-4 shadow-lg p-2 bg-gray-50 rounded">Need help ?</h4>
+    <h4 className="text-center mb-4 shadow-lg p-2 bg-gray-50 rounded"></h4>
   );
 }
 

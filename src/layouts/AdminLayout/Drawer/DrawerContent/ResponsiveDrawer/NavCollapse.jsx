@@ -74,7 +74,7 @@ export default function NavCollapse({ item, level = 0 }) {
     <>
       <ListItemButton
         id={`${item.id}-btn`}
-        style={{ width: '235px' }}
+        style={{ marginLeft: '-15px', width: '252px' }}
         selected={open || selected === item.id}
         sx={{
           my: 0.25,
